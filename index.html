@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Mohsen Elkashef – Tajweed Mastery Assessment</title>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & ISLAMIC EDUCATIONAL VISUAL IDENTITY
+    ========================================================================= */
+    :root {
+      --emerald-deep: #064E3B;
+      --emerald-mid: #047857;
+      --emerald-dark: #022C22;
+      --emerald-light: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --gold-royal: #D4AF37;
+      --gold-dark: #B48A1E;
+      --gold-light: #FBF7E8;
+      --ivory-bg: #FAF9F6;
+      --surface-white: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border-light: #E5E7EB;
+      --danger: #DC2626;
+      --danger-light: #FEF2F2;
+      --info: #1D4ED8;
+      --info-light: #EFF6FF;
+      --warning: #D97706;
+      --warning-light: #FFFBEB;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 14px rgba(6, 78, 59, 0.08);
+      --shadow-lg: 0 12px 30px rgba(6, 78, 59, 0.14);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--ivory-bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    .arabic-script {
+      font-family: "Traditional Arabic", "Scheherazade New", "Amiri", "Geeza Pro", "Arabic Typesetting", serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.9;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Subtle Islamic Geometric Pattern Background */
+    .islamic-pattern {
+      background-color: var(--emerald-deep);
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M32 0l9.2 16H22.8L32 0zm0 64l9.2-16H22.8L32 64zM0 32l16-9.2v18.4L0 32zm64 0l-16-9.2v18.4L64 32zM16 16h32v32H16V16zm8-8h16v48H24V8zM8 24h48v16H8V24z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* =========================================================================
+       2. LAYOUT & NAVIGATION HEADER
+    ========================================================================= */
+    .top-header {
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--gold-royal);
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1.5px solid var(--gold-royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-royal);
+      font-weight: 700;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+
+    .main-container {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    /* =========================================================================
+       3. BUTTONS & INTERACTIVE CONTROLS
+    ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--emerald-deep);
+      color: #FFFFFF;
+      border-color: var(--gold-royal);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--emerald-mid);
+    }
+
+    .btn-gold {
+      background-color: var(--gold-royal);
+      color: var(--emerald-dark);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background-color: #E2BE46;
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--gold-royal);
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold-royal);
+      color: var(--emerald-dark);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #F3F4F6;
+      border-color: #D1D5DB;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-light);
+      color: var(--danger);
+      border-color: #FECACA;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-lg {
+      padding: 16px 34px;
+      font-size: 17px;
+      border-radius: 16px;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    /* =========================================================================
+       4. CARDS, FORMS & SURFACES
+    ========================================================================= */
+    .card {
+      background: var(--surface-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .hero-banner {
+      padding: 48px 24px;
+      text-align: center;
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gold-royal);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold-royal);
+      color: var(--gold-royal);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .hero-presenter {
+      font-size: clamp(18px, 2.5vw, 24px);
+      color: var(--gold-royal);
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: #D1FAE5;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .card-body {
+      padding: 32px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .card-body {
+        padding: 40px;
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .level-card {
+      background: var(--ivory-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .level-card:hover {
+      border-color: var(--gold-royal);
+      transform: translateY(-2px);
+    }
+
+    .feature-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .disclaimer-box {
+      max-width: 720px;
+      margin: 24px auto 0;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: #F9FAFB;
+      border: 1px solid var(--border-light);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #D1D5DB;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #FFFFFF;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--emerald-deep);
+      box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.12);
+    }
+
+    /* =========================================================================
+       5. EXAMINATION INTERFACE
+    ========================================================================= */
+    .exam-header-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-deep), var(--emerald-mid));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .arabic-example-box {
+      background: var(--gold-light);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .arabic-example-text {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--emerald-deep);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--gold-royal);
+      background: var(--ivory-bg);
+    }
+
+    .option-btn.selected {
+      border-color: var(--emerald-deep);
+      background: var(--emerald-light);
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.1);
+    }
+
+    .option-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #F3F4F6;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-badge {
+      background: var(--emerald-deep);
+      color: #FFFFFF;
+    }
+
+    .navigator-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .navigator-grid {
+        grid-template-columns: repeat(25, 1fr);
+      }
+    }
+
+    .nav-pill {
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #D1D5DB;
+      background: #F9FAFB;
+      color: #4B5563;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-pill.answered {
+      background: var(--emerald-deep);
+      color: #FFFFFF;
+      border-color: var(--emerald-deep);
+    }
+
+    .nav-pill.current {
+      outline: 2.5px solid var(--gold-royal);
+      background: var(--gold-light);
+      color: var(--emerald-deep);
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       6. RESULTS & CERTIFICATE
+    ========================================================================= */
+    .score-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      background: var(--ivory-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      align-items: center;
+    }
+
+    .cert-preview-frame {
+      border: 8px solid var(--emerald-deep);
+      background: var(--ivory-bg);
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      margin-top: 16px;
+    }
+
+    .cert-inner-gold {
+      border: 2px solid var(--gold-royal);
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       7. ADMIN DASHBOARD & TABLES
+    ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      margin-top: 4px;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: var(--ivory-bg);
+      padding: 13px 14px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-bottom: 1.5px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 14px;
+      border-bottom: 1px solid #F3F4F6;
+      vertical-align: middle;
+    }
+
+    table.data-table tr:hover td {
+      background: #FAF9F6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-passed { background: #D1FAE5; color: #065F46; }
+    .badge-failed { background: #FEE2E2; color: #991B1B; }
+    .badge-progress { background: #DBEAFE; color: #1E40AF; }
+    .badge-abandoned { background: #FEF3C7; color: #92400E; }
+    .badge-registered { background: #F3F4F6; color: #374151; }
+
+    /* =========================================================================
+       8. MODALS & TOAST NOTIFICATIONS
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 44, 34, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px;
+      border: 1.5px solid var(--gold-royal);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .toast-area {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast-item {
+      padding: 13px 16px;
+      border-radius: 12px;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      border-left: 4px solid var(--gold-royal);
+      background: var(--emerald-deep);
+      animation: slideIn 0.2s ease-out;
+    }
+
+    .toast-item.error { background: #991B1B; border-left-color: #FCA5A5; }
+    .toast-item.success { background: #065F46; border-left-color: #6EE7B7; }
+
+    @keyframes slideIn {
+      from { transform: translateX(24px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      padding: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .card { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION AREA -->
+  <div id="toast-area" class="toast-area no-print"></div>
+
+  <!-- CUSTOM CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <h3 id="confirm-title" class="font-serif" style="font-size: 20px; color: var(--emerald-deep); margin-bottom: 10px;">Confirm Submission</h3>
+      <p id="confirm-message" style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-primary">Confirm &amp; Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP BRAND HEADER -->
+  <header class="top-header islamic-pattern no-print">
+    <div class="header-inner">
+      <div class="brand-box" id="header-brand-home">
+        <div class="brand-crest">
+          <svg width="24" height="24" fill="none" stroke="#D4AF37" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-subtitle">Official Certification Platform</span>
+          <h1 class="brand-title">Dr Mohsen Elkashef</h1>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" id="btn-header-admin" class="btn btn-outline-gold btn-sm">Administrator Portal</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="main-container">
+
+    <!-- =======================================================================
+         VIEW 1: LANDING PAGE
+    ======================================================================== -->
+    <section id="view-landing">
+      <div class="card">
+        <div class="hero-banner islamic-pattern">
+          <div class="hero-badge">International Quranic Assessment</div>
+          <h2 class="hero-title">Tajweed Mastery Assessment</h2>
+          <p class="hero-presenter">Presented by Dr Mohsen Elkashef</p>
+          <p class="hero-subtitle">Professional Quran &amp; Tajweed Teacher Evaluation • 50 Questions</p>
+        </div>
+
+        <div class="card-body">
+          <div style="text-align: center; max-width: 720px; margin: 0 auto 32px;">
+            <h3 style="font-size: 22px; color: var(--emerald-deep); margin-bottom: 10px;">Comprehensive Theoretical &amp; Practical Tajweed Evaluation</h3>
+            <p style="font-size: 15px; color: var(--text-muted);">
+              A comprehensive assessment designed to evaluate your knowledge, understanding, and practical application of Quranic Tajweed rules based on classical scholarship (<em>Tuhfat al-Atfal</em>) and the recitation of Hafs &rsquo;an Asim.
+            </p>
+          </div>
+
+          <!-- 4 Progressive Levels -->
+          <div class="grid-4" style="margin-bottom: 28px;">
+            <div class="level-card">
+              <span style="font-size: 11px; font-weight: 800; color: var(--emerald-mid); text-transform: uppercase;">Level 01</span>
+              <h4 style="font-size: 18px; color: var(--emerald-deep); margin: 4px 0 8px;">1. Beginner</h4>
+              <p style="font-size: 13px; color: var(--text-muted);">Core Tajweed terminology, primary letter groups, and fundamental rule identification.</p>
+            </div>
+            <div class="level-card">
+              <span style="font-size: 11px; font-weight: 800; color: var(--emerald-mid); text-transform: uppercase;">Level 02</span>
+              <h4 style="font-size: 18px; color: var(--emerald-deep); margin: 4px 0 8px;">2. Intermediate</h4>
+              <p style="font-size: 13px; color: var(--text-muted);">Rule conditions, Meem Sakinah mechanics, and primary Madd classifications.</p>
+            </div>
+            <div class="level-card">
+              <span style="font-size: 11px; font-weight: 800; color: var(--emerald-mid); text-transform: uppercase;">Level 03</span>
+              <h4 style="font-size: 18px; color: var(--emerald-deep); margin: 4px 0 8px;">3. Advanced</h4>
+              <p style="font-size: 13px; color: var(--text-muted);">Technical distinctions, exceptions, Madd Lazim subdivisions, and Surah openings.</p>
+            </div>
+            <div class="level-card">
+              <span style="font-size: 11px; font-weight: 800; color: var(--emerald-mid); text-transform: uppercase;">Level 04</span>
+              <h4 style="font-size: 18px; color: var(--emerald-deep); margin: 4px 0 8px;">4. Mastery</h4>
+              <p style="font-size: 13px; color: var(--text-muted);">Specialized scholarly analysis, subtle phonetic comparisons, and teacher-level mastery.</p>
+            </div>
+          </div>
+
+          <!-- 6 Assessment Highlights -->
+          <div class="grid-3" style="margin-bottom: 32px;">
+            <div class="feature-pill">
+              <strong style="color: var(--emerald-deep); font-size: 16px;">✓</strong>
+              <div>
+                <div style="font-size: 14px; font-weight: 700; color: var(--emerald-deep);">50 Multiple-Choice Questions</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Structured progression totaling 276 weighted points.</div>
+              </div>
+            </div>
+            <div class="feature-pill">
+              <strong style="color: var(--emerald-deep); font-size: 16px;">✓</strong>
+              <div>
+                <div style="font-size: 14px; font-weight: 700; color: var(--emerald-deep);">Four Progressive Difficulty Levels</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Evaluates foundational to scholarly mastery seamlessly.</div>
+              </div>
+            </div>
+            <div class="feature-pill">
+              <strong style="color: var(--emerald-deep); font-size: 16px;">✓</strong>
+              <div>
+                <div style="font-size: 14px; font-weight: 700; color: var(--emerald-deep);">Based on Tuhfat al-Atfal</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Authentic Hafs &rsquo;an Asim Quranic examples with full diacritics.</div>
+              </div>
+            </div>
+            <div class="feature-pill">
+              <strong style="color: var(--emerald-deep); font-size: 16px;">✓</strong>
+              <div>
+                <div style="font-size: 14px; font-weight: 700; color: var(--emerald-deep);">Comprehensive Tajweed Assessment</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Covers Noon/Meem Sakinah, Lam rules, letter relations &amp; Madd.</div>
+              </div>
+            </div>
+            <div class="feature-pill">
+              <strong style="color: var(--emerald-deep); font-size: 16px;">✓</strong>
+              <div>
+                <div style="font-size: 14px; font-weight: 700; color: var(--emerald-deep);">Final Score &amp; Performance Report</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Instant tier-by-tier diagnostic breakdown upon completion.</div>
+              </div>
+            </div>
+            <div class="feature-pill">
+              <strong style="color: var(--emerald-deep); font-size: 16px;">✓</strong>
+              <div>
+                <div style="font-size: 14px; font-weight: 700; color: var(--emerald-deep);">Professional Teacher Evaluation</div>
+                <div style="font-size: 12.5px; color: var(--text-muted);">Official downloadable Achievement Certificate for qualifiers.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resume Session Alert (if an unfinished attempt exists) -->
+          <div id="resume-banner" class="hidden" style="background: var(--gold-light); border: 1.5px solid var(--gold-royal); border-radius: 16px; padding: 18px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 14px; font-weight: 700; color: var(--emerald-deep);">Active Examination Session Found</div>
+              <div id="resume-details" style="font-size: 12.5px; color: var(--text-main); margin-top: 2px;"></div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" id="btn-resume-session" class="btn btn-primary btn-sm">Resume Examination</button>
+              <button type="button" id="btn-discard-session" class="btn btn-secondary btn-sm">Discard</button>
+            </div>
+          </div>
+
+          <!-- Primary Start Examination CTA -->
+          <div style="text-align: center;">
+            <button type="button" id="btn-start-exam-landing" class="btn btn-primary btn-lg">
+              <span>Start Examination</span>
+              <span style="color: var(--gold-royal); font-size: 20px;">→</span>
+            </button>
+          </div>
+
+          <!-- Official Disclaimer -->
+          <div class="disclaimer-box">
+            <strong>Disclaimer:</strong> This examination evaluates theoretical knowledge and application of Tajweed rules. It does not replace practical assessment of Quranic recitation by a qualified teacher.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 2: CANDIDATE REGISTRATION
+    ======================================================================== -->
+    <section id="view-register" class="hidden" style="max-width: 560px; margin: 0 auto;">
+      <div class="card">
+        <div class="hero-banner islamic-pattern" style="padding: 32px 24px;">
+          <div class="brand-subtitle">Dr Mohsen Elkashef</div>
+          <h2 style="font-size: 26px; margin-top: 4px;">Candidate Registration</h2>
+          <p style="font-size: 13px; color: #D1FAE5; margin-top: 4px;">Tajweed Mastery Assessment – 50 Questions</p>
+        </div>
+
+        <form id="registration-form" class="card-body">
+          <div class="form-group">
+            <label for="reg-name" class="form-label">Full Name <span style="color: var(--danger);">*</span></label>
+            <input type="text" id="reg-name" class="form-input" required placeholder="Enter your full name as it should appear on your certificate" />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email Address <span style="color: var(--danger);">*</span></label>
+            <input type="email" id="reg-email" class="form-input" required placeholder="name@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-country" class="form-label">Country <span style="color: var(--text-muted); font-weight: 400;">(Optional)</span></label>
+            <input type="text" id="reg-country" class="form-input" placeholder="e.g., Egypt, Saudi Arabia, United Kingdom, USA" />
+          </div>
+
+          <div style="background: var(--ivory-bg); border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 22px;">
+            <strong style="color: var(--emerald-deep); display: block; margin-bottom: 4px;">Privacy Notice:</strong>
+            Your personal information will be used exclusively to administer the Tajweed Mastery Assessment, preserve your examination progress, and communicate official results under the supervision of Dr Mohsen Elkashef.
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button type="button" id="btn-reg-back" class="btn btn-secondary">Back</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Generate Attempt ID &amp; Start Exam</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 3: EXAMINATION INTERFACE
+    ======================================================================== -->
+    <section id="view-exam" class="hidden" style="max-width: 860px; margin: 0 auto;">
+      <!-- Progress & Metadata Header -->
+      <div class="exam-header-card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <div>
+            <span style="font-size: 11px; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.08em;">Dr Mohsen Elkashef • Tajweed Mastery Assessment</span>
+            <h2 style="font-size: 20px; color: var(--emerald-deep); margin-top: 2px;">
+              Question <span id="exam-q-num">1</span> of 50
+            </h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; background: var(--ivory-bg); border: 1px solid var(--border-light); padding: 6px 12px; border-radius: 8px; font-family: monospace;">
+              Attempt ID: <strong id="exam-attempt-id">---</strong>
+            </span>
+            <span id="exam-save-badge" style="font-size: 12px; background: var(--emerald-light); color: var(--emerald-deep); padding: 6px 12px; border-radius: 8px; font-weight: 600;">
+              Progress Saved
+            </span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="exam-progress-fill" class="progress-fill" style="width: 2%;"></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
+          <span>Answered: <strong id="exam-answered-count" style="color: var(--emerald-deep);">0</strong> / 50</span>
+          <span>Completion: <strong id="exam-progress-pct">2%</strong></span>
+        </div>
+      </div>
+
+      <!-- Question Card (NO difficulty level shown, NO Tuhfat al-Atfal verses shown) -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-body">
+          <p id="exam-question-text" style="font-size: 18px; font-weight: 600; color: var(--text-main); line-height: 1.6;">
+            Loading question...
+          </p>
+
+          <!-- Quranic Example Box (Shown when question includes an example) -->
+          <div id="exam-arabic-box" class="arabic-example-box hidden">
+            <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); display: block; margin-bottom: 4px;">Quranic Example (Hafs &rsquo;an Asim)</span>
+            <div id="exam-arabic-text" class="arabic-script arabic-example-text"></div>
+          </div>
+
+          <!-- Options Container -->
+          <div id="exam-options-list" style="margin-top: 22px;"></div>
+
+          <!-- Navigation Footer -->
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+            <button type="button" id="btn-prev-q" class="btn btn-secondary">← Previous Question</button>
+            <div style="display: flex; gap: 10px; margin-left: auto; flex-wrap: wrap;">
+              <button type="button" id="btn-next-q" class="btn btn-primary">Next Question →</button>
+              <button type="button" id="btn-submit-exam" class="btn btn-gold">Submit Examination</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Navigator Grid -->
+      <div class="exam-header-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Question Navigator (1 – 50)</span>
+          <div style="display: flex; gap: 14px; font-size: 11.5px; color: var(--text-muted);">
+            <span><strong style="color: var(--emerald-deep);">■</strong> Answered</span>
+            <span><strong style="color: var(--gold-dark);">■</strong> Current</span>
+            <span><strong style="color: #9CA3AF;">■</strong> Unanswered</span>
+          </div>
+        </div>
+        <div id="exam-navigator-grid" class="navigator-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 4: FINAL RESULTS & CERTIFICATE
+    ======================================================================== -->
+    <section id="view-results" class="hidden" style="max-width: 900px; margin: 0 auto;">
+      <div class="card">
+        <div class="hero-banner islamic-pattern" style="padding: 36px 24px;">
+          <div class="brand-subtitle">Dr Mohsen Elkashef • Official Evaluation Report</div>
+          <h2 style="font-size: 32px; margin-top: 6px;">Examination Results</h2>
+          <p id="res-candidate-name" style="font-size: 20px; color: #D1FAE5; font-weight: 600; margin-top: 8px;">Candidate Name</p>
+          <p style="font-size: 12.5px; color: var(--gold-royal); font-family: monospace; margin-top: 4px;">
+            Attempt ID: <span id="res-attempt-code">---</span> • Date: <span id="res-date">---</span>
+          </p>
+        </div>
+
+        <div class="card-body">
+          <!-- Score Overview -->
+          <div class="score-hero-grid" style="margin-bottom: 32px;">
+            <div style="text-align: center;">
+              <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Final Score</span>
+              <div class="font-serif" style="font-size: 42px; font-weight: 700; color: var(--emerald-deep); margin: 4px 0;">
+                <span id="res-total-score">0</span><span style="font-size: 20px; color: var(--text-muted);"> / 276</span>
+              </div>
+              <span style="display: inline-block; padding: 4px 14px; border-radius: 999px; background: var(--emerald-light); color: var(--emerald-deep); font-weight: 700; font-size: 14px;">
+                <span id="res-percentage">0</span>%
+              </span>
+            </div>
+
+            <div style="text-align: center; padding: 12px; border-left: 1px solid var(--border-light); border-right: 1px solid var(--border-light);">
+              <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Achievement Classification</span>
+              <div id="res-classification" class="font-serif" style="font-size: 28px; font-weight: 700; color: var(--gold-dark); margin: 8px 0;">
+                ---
+              </div>
+              <span id="res-status-badge" class="badge">---</span>
+            </div>
+
+            <div style="font-size: 14px;">
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-light);">
+                <span style="color: var(--text-muted);">Correct Answers:</span>
+                <strong id="res-correct" style="color: #065F46;">0 / 50</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-light);">
+                <span style="color: var(--text-muted);">Incorrect Answers:</span>
+                <strong id="res-incorrect" style="color: var(--danger);">0</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                <span style="color: var(--text-muted);">Unanswered:</span>
+                <strong id="res-unanswered">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Per-Level Breakdown -->
+          <h3 style="font-size: 19px; color: var(--emerald-deep); margin-bottom: 16px;">Performance Breakdown by Level</h3>
+          <div class="grid-2" style="margin-bottom: 24px;">
+            <div style="padding: 16px; border: 1px solid var(--border-light); border-radius: 14px;">
+              <div style="display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600;">
+                <span>Beginner (12 Questions)</span>
+                <span style="color: var(--emerald-deep);"><span id="res-b-score">0</span>/24 (<span id="res-b-pct">0</span>%)</span>
+              </div>
+              <div class="progress-track"><div id="res-b-bar" class="progress-fill" style="width: 0%;"></div></div>
+            </div>
+
+            <div style="padding: 16px; border: 1px solid var(--border-light); border-radius: 14px;">
+              <div style="display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600;">
+                <span>Intermediate (13 Questions)</span>
+                <span style="color: var(--emerald-deep);"><span id="res-i-score">0</span>/52 (<span id="res-i-pct">0</span>%)</span>
+              </div>
+              <div class="progress-track"><div id="res-i-bar" class="progress-fill" style="width: 0%;"></div></div>
+            </div>
+
+            <div style="padding: 16px; border: 1px solid var(--border-light); border-radius: 14px;">
+              <div style="display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600;">
+                <span>Advanced (15 Questions)</span>
+                <span style="color: var(--emerald-deep);"><span id="res-a-score">0</span>/120 (<span id="res-a-pct">0</span>%)</span>
+              </div>
+              <div class="progress-track"><div id="res-a-bar" class="progress-fill" style="width: 0%;"></div></div>
+            </div>
+
+            <div style="padding: 16px; border: 1px solid var(--border-light); border-radius: 14px;">
+              <div style="display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600;">
+                <span>Mastery (10 Questions)</span>
+                <span style="color: var(--emerald-deep);"><span id="res-m-score">0</span>/80 (<span id="res-m-pct">0</span>%)</span>
+              </div>
+              <div class="progress-track"><div id="res-m-bar" class="progress-fill" style="width: 0%; background: var(--gold-royal);"></div></div>
+            </div>
+          </div>
+
+          <div id="res-mastery-note" class="hidden" style="background: var(--warning-light); border: 1px solid #FDE68A; color: #92400E; padding: 14px; border-radius: 12px; font-size: 13px; margin-bottom: 24px;">
+            <strong>Classification Note:</strong> Achieving the <strong>Mastery</strong> title requires meeting the minimum Mastery benchmarks in both the Advanced and Mastery sections in addition to the overall percentage threshold.
+          </div>
+
+          <!-- ACHIEVEMENT CERTIFICATE (Rendered only for qualifying candidates) -->
+          <div id="certificate-section" class="hidden" style="margin-top: 32px; padding-top: 28px; border-top: 1.5px solid var(--border-light);">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;" class="no-print">
+              <div>
+                <h3 style="font-size: 20px; color: var(--emerald-deep);">Official Achievement Certificate</h3>
+                <p style="font-size: 13px; color: var(--text-muted);">Download your high-resolution certificate or print directly.</p>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="button" id="btn-download-cert" class="btn btn-primary btn-sm">Download Certificate (PNG)</button>
+                <button type="button" id="btn-print-cert" class="btn btn-secondary btn-sm">Print / Save PDF</button>
+              </div>
+            </div>
+
+            <div class="cert-preview-frame">
+              <div class="cert-inner-gold">
+                <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--gold-dark); font-weight: 700;">Dr Mohsen Elkashef</p>
+                <h4 style="font-size: 28px; color: var(--emerald-deep); margin: 6px 0 4px;">Tajweed Mastery Assessment</h4>
+                <p style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em;">Professional Quran &amp; Tajweed Teacher Evaluation</p>
+
+                <div style="width: 90px; height: 2px; background: var(--gold-royal); margin: 18px auto;"></div>
+
+                <p style="font-size: 14px; font-style: italic; color: var(--text-muted);">This certificate is awarded to:</p>
+                <p id="cert-name" class="font-serif" style="font-size: 32px; font-weight: 700; color: var(--emerald-deep); margin: 8px 0;">Candidate Name</p>
+                <p style="font-size: 14px; color: var(--text-muted);">For achieving:</p>
+                <p id="cert-level" class="font-serif" style="font-size: 22px; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.08em; margin: 6px 0 18px;">Mastery</p>
+
+                <div style="display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 16px; background: #FFFFFF; border: 1px solid rgba(212,175,55,0.45); padding: 10px 20px; border-radius: 10px; font-size: 13.5px;">
+                  <span>Final Score: <strong id="cert-score" style="color: var(--emerald-deep);">276 / 276</strong></span>
+                  <span>|</span>
+                  <span>Percentage: <strong id="cert-pct" style="color: var(--emerald-deep);">100%</strong></span>
+                  <span>|</span>
+                  <span>Date: <strong id="cert-date" style="color: var(--emerald-deep);">Dec 9, 2026</strong></span>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 32px; padding: 0 16px; text-align: left;">
+                  <div>
+                    <p class="font-serif" style="font-size: 18px; font-style: italic; font-weight: 700; color: var(--emerald-deep); border-bottom: 1.5px solid var(--emerald-deep); padding-bottom: 4px; padding-right: 24px;">Dr Mohsen Elkashef</p>
+                    <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Presented by: Dr Mohsen Elkashef</p>
+                  </div>
+                  <div style="text-align: right;">
+                    <p style="font-size: 11px; color: var(--text-muted);">Attempt Verification ID</p>
+                    <p id="cert-id" style="font-size: 12px; font-family: monospace; font-weight: 700; color: var(--emerald-deep);">TMA-2026-000000</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Detailed Answer Review (Only visible if enabled by Admin) -->
+          <div id="detailed-review-box" class="hidden" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-light);">
+            <h3 style="font-size: 18px; color: var(--emerald-deep); margin-bottom: 14px;">Detailed Question Review</h3>
+            <div id="detailed-review-list"></div>
+          </div>
+
+          <div style="text-align: center; margin-top: 32px;" class="no-print">
+            <button type="button" id="btn-results-home" class="btn btn-secondary">Return to Home Page</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 5: ADMINISTRATOR LOGIN
+    ======================================================================== -->
+    <section id="view-admin-login" class="hidden" style="max-width: 460px; margin: 0 auto;">
+      <div class="card">
+        <div class="hero-banner islamic-pattern" style="padding: 32px 24px;">
+          <div class="brand-subtitle">Private Access</div>
+          <h2 style="font-size: 24px; margin-top: 4px;">Administrator Login</h2>
+          <p style="font-size: 13px; color: #D1FAE5; margin-top: 4px;">Dr Mohsen Elkashef</p>
+        </div>
+
+        <form id="admin-login-form" class="card-body">
+          <div class="form-group">
+            <label for="admin-email" class="form-label">Administrator Email</label>
+            <input type="email" id="admin-email" class="form-input" required placeholder="admin@elkashef-tajweed.com" />
+          </div>
+          <div class="form-group">
+            <label for="admin-password" class="form-label">Password</label>
+            <input type="password" id="admin-password" class="form-input" required placeholder="Enter administrator password" />
+          </div>
+
+          <div style="background: var(--gold-light); border: 1px solid rgba(212,175,55,0.5); border-radius: 12px; padding: 12px 14px; font-size: 12px; color: var(--text-main); margin-bottom: 20px;">
+            <strong style="color: var(--emerald-deep); display: block; margin-bottom: 2px;">Authorized Administrator Credentials:</strong>
+            Email: <code>admin@elkashef-tajweed.com</code><br />
+            Password: <code>Elkashef@2026</code>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button type="button" id="btn-admin-cancel" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Access Dashboard</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 6: PRIVATE ADMINISTRATOR DASHBOARD
+    ======================================================================== -->
+    <section id="view-admin-dashboard" class="hidden">
+      <!-- Dashboard Top Bar -->
+      <div class="exam-header-card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+        <div>
+          <span style="font-size: 11px; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.1em;">Dr Mohsen Elkashef • Examination Management</span>
+          <h2 style="font-size: 24px; color: var(--emerald-deep);">Private Administrator Dashboard</h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" id="btn-export-csv" class="btn btn-primary btn-sm">Export CSV / Excel</button>
+          <button type="button" id="btn-open-settings" class="btn btn-gold btn-sm">Classification Thresholds</button>
+          <button type="button" id="btn-admin-logout" class="btn btn-danger btn-sm">Log Out</button>
+        </div>
+      </div>
+
+      <!-- 9 KPI Overview Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Total Candidates</div>
+          <div id="kpi-candidates" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Total Attempts</div>
+          <div id="kpi-attempts" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Started / In Progress</div>
+          <div id="kpi-started" class="kpi-value" style="color: var(--info);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Completed Exams</div>
+          <div id="kpi-completed" class="kpi-value" style="color: var(--emerald-mid);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Incomplete (Not Started)</div>
+          <div id="kpi-incomplete" class="kpi-value" style="color: #4B5563;">0</div>
+        </div>
+        <div class="kpi-card">
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Abandoned</div>
+          <div id="kpi-abandoned" class="kpi-value" style="color: var(--warning);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Successful (Passed)</div>
+          <div id="kpi-passed" class="kpi-value" style="color: #065F46;">0</div>
+        </div>
+        <div class="kpi-card">
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Unsuccessful (Failed)</div>
+          <div id="kpi-failed" class="kpi-value" style="color: var(--danger);">0</div>
+        </div>
+        <div class="kpi-card" style="background: var(--emerald-deep); border-color: var(--gold-royal);">
+          <div style="font-size: 12px; color: var(--gold-royal); font-weight: 600;">Overall Pass Rate</div>
+          <div id="kpi-passrate" class="kpi-value" style="color: #FFFFFF;">0%</div>
+        </div>
+      </div>
+
+      <!-- Pure SVG / CSS Visual Charts -->
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="exam-header-card" style="margin-bottom: 0;">
+          <h3 style="font-size: 15px; color: var(--emerald-deep); margin-bottom: 16px;">Attempt Status &amp; Pass/Fail Distribution</h3>
+          <div id="svg-status-chart"></div>
+        </div>
+        <div class="exam-header-card" style="margin-bottom: 0;">
+          <h3 style="font-size: 15px; color: var(--emerald-deep); margin-bottom: 16px;">Candidate Distribution by Achievement Level</h3>
+          <div id="svg-levels-chart"></div>
+        </div>
+      </div>
+
+      <!-- Searchable & Filterable Candidate Table -->
+      <div class="card">
+        <div style="padding: 20px; border-bottom: 1px solid var(--border-light); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <h3 style="font-size: 18px; color: var(--emerald-deep);">Candidate Records &amp; Examination History</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <input type="text" id="admin-search" class="form-input" style="width: 240px; padding: 9px 12px;" placeholder="Search name, email, or ID..." />
+            <select id="admin-filter" class="form-select" style="width: 190px; padding: 9px 12px;">
+              <option value="ALL">All Candidates</option>
+              <option value="Registered">Registered (Never Started)</option>
+              <option value="Started">Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Passed">Passed</option>
+              <option value="Failed">Failed</option>
+              <option value="Abandoned">Abandoned</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Candidate Name &amp; Email</th>
+                <th>Attempt ID</th>
+                <th>Registration / Date</th>
+                <th>Progress</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Achievement</th>
+                <th style="text-align: right;">Details</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADMIN THRESHOLDS & SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 10px;">
+        <h3 style="font-size: 20px; color: var(--emerald-deep);">Classification Thresholds &amp; Settings</h3>
+        <button type="button" id="btn-close-settings" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</button>
+      </div>
+      <form id="settings-form">
+        <div class="grid-2" style="gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Passing Overall (%)</label>
+            <input type="number" step="0.1" id="set-pass-pct" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mastery Overall Min (%)</label>
+            <input type="number" step="0.1" id="set-mastery-overall" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mastery: Advanced Min (%)</label>
+            <input type="number" step="0.1" id="set-mastery-adv" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mastery: Mastery Min (%)</label>
+            <input type="number" step="0.1" id="set-mastery-mas" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Abandon Inactivity (Mins)</label>
+            <input type="number" id="set-abandon-mins" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Admin Password</label>
+            <input type="text" id="set-admin-pass" class="form-input" required />
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 20px;">
+          <input type="checkbox" id="set-reveal-answers" style="width: 16px; height: 16px;" />
+          <label for="set-reveal-answers" style="font-size: 13px; font-weight: 600;">Enable detailed answer key on Results Page after submission</label>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" id="btn-cancel-settings" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CANDIDATE DETAIL INSPECTOR MODAL -->
+  <div id="detail-modal" class="modal-backdrop hidden no-print">
+    <div class="modal-box" style="max-width: 620px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border-light); padding-bottom: 10px;">
+        <div>
+          <h3 id="detail-name" style="font-size: 20px; color: var(--emerald-deep);">Candidate Record</h3>
+          <p id="detail-sub" style="font-size: 12px; color: var(--text-muted);"></p>
+        </div>
+        <button type="button" id="btn-close-detail" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</button>
+      </div>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer no-print">
+    <p>&copy; 2026 <strong style="color: var(--emerald-deep);">Dr Mohsen Elkashef</strong> • Tajweed Mastery Assessment – 50 Questions • Hafs &rsquo;an Asim Standard</p>
+  </footer>
+
+  <!-- =========================================================================
+       COMPLETE SELF-CONTAINED JAVASCRIPT APPLICATION ENGINE
+  ========================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================================
+         1. ALL 50 TAJWEED QUESTIONS (TUHFAT AL-ATFAL - ZERO VERSES DISPLAYED)
+            Level 1 (1-12): 2 pts each = 24
+            Level 2 (13-25): 4 pts each = 52
+            Level 3 (26-40): 8 pts each = 120
+            Level 4 (41-50): 8 pts each = 80
+            TOTAL = 276 POINTS
+      ======================================================================= */
+      const QUESTIONS_BANK = [
+        // LEVEL 1: BEGINNER (1–12 | 2 pts each = 24 pts)
+        { id: 1, level: 1, points: 2, question: "How many primary Tajweed rules apply to a Noon Sakinah (نْ) or Tanween when followed by any letter of the Arabic alphabet?", arabic: null, options: { A: "Four rules", B: "Three rules", C: "Five rules", D: "Six rules" }, correct: "A" },
+        { id: 2, level: 1, points: 2, question: "Which group of letters causes Izhar Halqi (clear pronunciation) when preceded by a Noon Sakinah or Tanween?", arabic: null, options: { A: "ء هـ ع ح غ خ", B: "ي ر م ل و ن", C: "ق ط ب ج د", D: "ص ض ط ظ" }, correct: "A" },
+        { id: 3, level: 1, points: 2, question: "Which six letters are collectively known as the letters of Idgham (merging) after Noon Sakinah or Tanween?", arabic: null, options: { A: "ي ر م ل و ن", B: "ء هـ ع ح غ خ", C: "ف ق ك ل م ن", D: "ب ت ث ج ح خ" }, correct: "A" },
+        { id: 4, level: 1, points: 2, question: "What is the sole letter that triggers Iqlab (conversion into a hidden Meem with Ghunnah) when it follows a Noon Sakinah or Tanween?", arabic: null, options: { A: "ب", B: "م", C: "ف", D: "و" }, correct: "A" },
+        { id: 5, level: 1, points: 2, question: "How many letters belong to Ikhfa Haqiqi (real concealment) after Noon Sakinah or Tanween?", arabic: null, options: { A: "Fifteen letters", B: "Six letters", C: "Fourteen letters", D: "Twelve letters" }, correct: "A" },
+        { id: 6, level: 1, points: 2, question: "What mandatory vocal quality must be produced when pronouncing a Noon Mushaddadah (نّ) or Meem Mushaddadah (مّ)?", arabic: "إِنَّ / ثُمَّ", options: { A: "Ghunnah (nasalization held for two counts)", B: "Qalqalah (echoing bounce)", C: "Hams (audible breath flow)", D: "Tafkheem (heavy elevation)" }, correct: "A" },
+        { id: 7, level: 1, points: 2, question: "How many Tajweed rules govern a Meem Sakinah (مْ) when followed by other letters?", arabic: null, options: { A: "Three rules", B: "Four rules", C: "Two rules", D: "Five rules" }, correct: "A" },
+        { id: 8, level: 1, points: 2, question: "Which letter causes Ikhfa Shafawi (labial concealment) when it immediately follows a Meem Sakinah (مْ)?", arabic: "تَرْمِيهِم بِحِجَارَةٍ", options: { A: "ب", B: "م", C: "و", D: "ف" }, correct: "A" },
+        { id: 9, level: 1, points: 2, question: "What is the rule of the definite article Lam (ال) when it precedes one of the fourteen Lunar letters?", arabic: "الْقَمَرُ / الْحَمْدُ", options: { A: "Izhar Qamari (clear pronunciation of the Lam)", B: "Idgham Shamsi (merging into the following letter)", C: "Ikhfa (concealment of the Lam)", D: "Iqlab (conversion into a Noon)" }, correct: "A" },
+        { id: 10, level: 1, points: 2, question: "How many vowel counts (Harakat) is Madd Asli (Natural Madd) lengthened?", arabic: "قَالَ / يَقُولُ / قِيلَ", options: { A: "Two counts", B: "Four counts", C: "Six counts", D: "One count" }, correct: "A" },
+        { id: 11, level: 1, points: 2, question: "What are the three letters of Madd in Quranic recitation?", arabic: null, options: { A: "Alif preceded by Fathah, Waw Sakinah preceded by Dammah, Ya Sakinah preceded by Kasrah", B: "Alif, Waw, and Ya regardless of preceding vowels", C: "Waw and Ya Sakinah preceded by Fathah", D: "Alif, Hamza, and Ha" }, correct: "A" },
+        { id: 12, level: 1, points: 2, question: "Which two letters cause complete Idgham without Ghunnah when following a Noon Sakinah or Tanween?", arabic: "مِن رَّبِّهِمْ / هُدًى لِّلْمُتَّقِينَ", options: { A: "ل and ر", B: "ي and و", C: "م and ن", D: "ع and غ" }, correct: "A" },
+
+        // LEVEL 2: INTERMEDIATE (13–25 | 4 pts each = 52 pts)
+        { id: 13, level: 2, points: 4, question: "Why is the Noon Sakinah pronounced clearly without merging in the Quranic words below despite being followed by Ya or Waw?", arabic: "دُنْيَا / صِنْوَانٌ", options: { A: "Because Noon Sakinah and the following letter occur within a single word", B: "Because the word appears at the end of a verse", C: "Because Ya and Waw are heavy letters here", D: "Because it is preceded by a Dammah" }, correct: "A" },
+        { id: 14, level: 2, points: 4, question: "Identify the Tajweed rule present between the two words in the following Quranic phrase:", arabic: "مَن يَعْمَلْ", options: { A: "Idgham with Ghunnah (Idgham Naqis)", B: "Idgham without Ghunnah", C: "Ikhfa Haqiqi", D: "Izhar Halqi" }, correct: "A" },
+        { id: 15, level: 2, points: 4, question: "What rule applies when a Meem Sakinah (مْ) is followed immediately by a voweled Meem (مَ/مِ/مُ)?", arabic: "لَهُم مَّا يَشَاءُونَ", options: { A: "Idgham Mithlayn Saghir (Idgham Shafawi) with Ghunnah", B: "Izhar Shafawi without Ghunnah", C: "Ikhfa Shafawi", D: "Iqlab" }, correct: "A" },
+        { id: 16, level: 2, points: 4, question: "Why must a reciter take extra care to pronounce Meem Sakinah clearly without hiding it when followed by Waw (و) or Fa (ف)?", arabic: "هُمْ فِيهَا / عَلَيْهِمْ وَلَا", options: { A: "Due to the closeness of articulation point with Fa and unity of articulation point with Waw", B: "Because Waw and Fa are throat letters", C: "Because Meem Sakinah carries a Shaddah before them", D: "Because they cause nasalization automatically" }, correct: "A" },
+        { id: 17, level: 2, points: 4, question: "Which type of Alif can never immediately follow a Meem Sakinah (مْ) in Arabic morphology?", arabic: null, options: { A: "Alif Layyinah (silent lengthening Alif)", B: "Alif with a Hamzat al-Wasl", C: "Alif with a Hamzat al-Qat’", D: "Alif at the start of a verb" }, correct: "A" },
+        { id: 18, level: 2, points: 4, question: "What is the ruling of a quiescent Lam in a verb (Lam al-Fi’l) when followed by Noon or Ta as in the examples below?", arabic: "قُلْ نَعَمْ / وَالْتَقَى", options: { A: "Mandatory Izhar (clear pronunciation)", B: "Mandatory Idgham (merging)", C: "Ikhfa (concealment)", D: "Optional Qalqalah" }, correct: "A" },
+        { id: 19, level: 2, points: 4, question: "What are the exact conditions for Madd Leen (Soft Lengthening)?", arabic: "خَوْفٍ / بَيْتٍ", options: { A: "Waw Sakinah or Ya Sakinah preceded by a Fathah, followed by a temporary Sukoon due to stopping", B: "Waw Sakinah preceded by Dammah and followed by Hamzah", C: "Ya Sakinah preceded by Kasrah in the middle of a word", D: "Any Alif followed by a doubled letter" }, correct: "A" },
+        { id: 20, level: 2, points: 4, question: "Which Madd category applies when a Madd letter is followed by a Hamzah within the exact same word?", arabic: "جَاءَ / السَّمَاءِ / سُوءَ", options: { A: "Madd Wajib Muttasil", B: "Madd Jaiz Munfasil", C: "Madd Badal", D: "Madd Arid Lissukun" }, correct: "A" },
+        { id: 21, level: 2, points: 4, question: "Identify the rule when a Madd letter appears at the end of one word and a Hamzah begins the very next word:", arabic: "يَا أَيُّهَا / فِي أَنفُسِكُمْ", options: { A: "Madd Jaiz Munfasil", B: "Madd Wajib Muttasil", C: "Madd Lazim Kalimi", D: "Madd Leen" }, correct: "A" },
+        { id: 22, level: 2, points: 4, question: "What rule is formed when a Hamzah precedes a Madd letter in a word without another Hamzah or Sukoon following it?", arabic: "آمَنُوا / إِيمَانًا / أُوتُوا", options: { A: "Madd Badal", B: "Madd Wajib Muttasil", C: "Madd Iwad", D: "Madd Silah Kubra" }, correct: "A" },
+        { id: 23, level: 2, points: 4, question: "What happens to a Natural Madd letter when the reciter stops on the final letter of a word, creating a temporary Sukoon?", arabic: "تَعْلَمُونَ / نَسْتَعِينُ", options: { A: "It becomes Madd Arid Lissukun, permitting 2, 4, or 6 counts", B: "It remains strictly 2 counts only", C: "It becomes mandatory 6 counts (Lazim)", D: "The Madd letter is dropped completely" }, correct: "A" },
+        { id: 24, level: 2, points: 4, question: "How is Iqlab practically articulated when Noon Sakinah meets Ba?", arabic: "مِن بَعْدِ", options: { A: "Converting the Noon into a concealed Meem with Ghunnah, keeping gentle lip contact without pressing tightly", B: "Pronouncing a pure Noon followed by a light pause", C: "Merging the Noon completely into a doubled Ba", D: "Pronouncing a heavy nasal sound from the throat" }, correct: "A" },
+        { id: 25, level: 2, points: 4, question: "Which rule occurs when the definite article Lam (ال) precedes the letter Shin (ش) or Sad (ص)?", arabic: "الشَّمْسُ / الصَّالِحِينَ", options: { A: "Idgham Shamsi (the Lam merges completely into the following letter)", B: "Izhar Qamari (the Lam is pronounced clearly)", C: "Ikhfa Shafawi", D: "Izhar Mutlaq" }, correct: "A" },
+
+        // LEVEL 3: ADVANCED (26–40 | 8 pts each = 120 pts)
+        { id: 26, level: 3, points: 8, question: "What defines Madd Lazim (Compulsory Lengthening) and distinguishes it from Madd Arid Lissukun?", arabic: null, options: { A: "An original permanent Sukoon follows the Madd letter both when continuing and when stopping, requiring 6 counts", B: "A temporary Sukoon occurs only when stopping, permitting 2, 4, or 6 counts", C: "A Hamzah follows the Madd letter in the next word", D: "It only occurs on letters preceded by a Fathah" }, correct: "A" },
+        { id: 27, level: 3, points: 8, question: "Into how many primary subdivisions is Madd Lazim classified in classical Tajweed?", arabic: null, options: { A: "Four: Kalimi Muthaqqal, Kalimi Mukhaffaf, Harfi Muthaqqal, and Harfi Mukhaffaf", B: "Two: Wajib and Jaiz", C: "Three: Muthaqqal, Mukhaffaf, and Badal", D: "Six: Three Kalimi and three Harfi" }, correct: "A" },
+        { id: 28, level: 3, points: 8, question: "Analyze the Madd in the words below and identify its exact classification:", arabic: "الْحَاقَّةُ / وَلَا الضَّالِّينَ", options: { A: "Madd Lazim Kalimi Muthaqqal (6 counts due to an original Shaddah after the Madd letter in a word)", B: "Madd Lazim Kalimi Mukhaffaf", C: "Madd Wajib Muttasil", D: "Madd Arid Lissukun" }, correct: "A" },
+        { id: 29, level: 3, points: 8, question: "Which word is the sole example of Madd Lazim Kalimi Mukhaffaf in the Holy Quran (occurring twice in Surah Yunus)?", arabic: "آلْآنَ", options: { A: "آلْآنَ (where an unmerged original Sukoon follows the Madd letter in a single word)", B: "الصَّاخَّةُ", C: "الطَّامَّةُ", D: "تَأْمَنَّا" }, correct: "A" },
+        { id: 30, level: 3, points: 8, question: "How many total Arabic letters appear in the disjointed openings (Fawatih al-Suwar) across the entire Quran?", arabic: null, options: { A: "Fourteen letters", B: "Eight letters", C: "Five letters", D: "Twenty-eight letters" }, correct: "A" },
+        { id: 31, level: 3, points: 8, question: "How many letters in the disjointed Quranic openings are lengthened for 6 counts under Madd Lazim Harfi?", arabic: null, options: { A: "Eight letters (ك م ع س ل ن ق ص)", B: "Five letters (ح ي ط هـ ر)", C: "Fourteen letters (صله سحيرا من قطعك)", D: "Six letters (ي ر م ل و ن)" }, correct: "A" },
+        { id: 32, level: 3, points: 8, question: "What is the specific ruling of the letter Ayn (ع) in the opening of Surah Maryam (كهيعص) and Surah Ash-Shura (حم عسق)?", arabic: "كهيعص / عسق", options: { A: "It permits either 4 or 6 counts (because its middle letter is a Leen Ya), with 6 counts being preferred", B: "It is strictly limited to 2 counts like Madd Tabi’i", C: "It has no Madd at all", D: "It permits 2 or 4 counts only" }, correct: "A" },
+        { id: 33, level: 3, points: 8, question: "How are the five disjointed opening letters collected in (ح ي ط هـ ر) pronounced in Surah openings such as طه or يس?", arabic: "طه / يس / حم", options: { A: "Lengthened for 2 counts as Madd Tabi’i Harfi (each spelled with two letters ending in Alif)", B: "Lengthened for 6 counts as Madd Lazim Harfi", C: "Pronounced with a single short vowel (1 count)", D: "Lengthened for 4 or 5 counts" }, correct: "A" },
+        { id: 34, level: 3, points: 8, question: "Why does the letter Alif (ا) in (الم) contain zero Madd when pronounced?", arabic: "الم", options: { A: "Because its three-letter spelling (أَلِف) has no Madd letter in its middle", B: "Because it is followed by a Hamzah", C: "Because it is merged into the Lam", D: "Because Alif is never lengthened at the start of a Surah" }, correct: "A" },
+        { id: 35, level: 3, points: 8, question: "How are two consecutive letters defined as Mutajanisayn (homorganic)?", arabic: null, options: { A: "They share the exact same articulation point (Makhraj) but differ in some characteristics (Sifat)", B: "They share both the exact same Makhraj and the exact same Sifat", C: "They are close in Makhraj and Sifat", D: "They are far apart in both Makhraj and Sifat" }, correct: "A" },
+        { id: 36, level: 3, points: 8, question: "What distinguishes an Idgham or relationship labeled 'Saghir' (small) from 'Kabir' (large)?", arabic: null, options: { A: "In Saghir, the first letter is Sakin (quiescent) and the second is Mutaharrik (voweled); in Kabir, both letters are Mutaharrik", B: "Saghir occurs in short words and Kabir occurs in long words", C: "Saghir has no Ghunnah while Kabir always has Ghunnah", D: "Saghir applies only to Madd letters" }, correct: "A" },
+        { id: 37, level: 3, points: 8, question: "In the opening (الم), how are the letters Lam (ل) and Meem (م) classified respectively?", arabic: "الم", options: { A: "Lam is Madd Lazim Harfi Muthaqqal (merged into Meem), while Meem is Madd Lazim Harfi Mukhaffaf (unmerged)", B: "Both Lam and Meem are Harfi Mukhaffaf", C: "Both Lam and Meem are Harfi Muthaqqal", D: "Lam is Madd Tabi’i and Meem is Harfi Muthaqqal" }, correct: "A" },
+        { id: 38, level: 3, points: 8, question: "What determines whether the Ghunnah of Ikhfa Haqiqi is pronounced with Tafkheem (heaviness) or Tarqiq (lightness)?", arabic: "مَنصُورًا / أَنفُسَكُمْ", options: { A: "The heaviness or lightness of the Ikhfa letter that follows the Noon Sakinah or Tanween", B: "The vowel preceding the Noon Sakinah", C: "Whether the Noon is in a noun or a verb", D: "Ikhfa Ghunnah is always light regardless of the following letter" }, correct: "A" },
+        { id: 39, level: 3, points: 8, question: "When is a quiescent Lam al-Fi’l merged (Idgham) rather than pronounced clearly (Izhar)?", arabic: "قُل لَّكُمْ / قُل رَّبِّ", options: { A: "When it is followed immediately by another Lam (ل) or a Ra (ر)", B: "When it is followed by Noon (ن) or Ta (ت)", C: "Whenever it occurs in a past-tense verb", D: "When it is preceded by Kasrah" }, correct: "A" },
+        { id: 40, level: 3, points: 8, question: "What are the three overarching legal classifications (Ahkam) that encompass all secondary Madd (Madd Far’i) types?", arabic: null, options: { A: "Wujub (Obligatory), Jawaz (Permissible), and Luzum (Compulsory)", B: "Asli, Far’i, and Badal", C: "Muthaqqal, Mukhaffaf, and Arid", D: "Qasr, Tawassut, and Ishba’" }, correct: "A" },
+
+        // LEVEL 4: MASTERY (41–50 | 8 pts each = 80 pts)
+        { id: 41, level: 4, points: 8, question: "If a single Madd letter in a word simultaneously meets two causes of Madd—such as Madd Badal and Madd Lazim Kalimi Muthaqqal in the word below—which rule prevails and why?", arabic: "آمِّينَ (الْبَيْتَ الْحَرَامَ)", options: { A: "Madd Lazim Kalimi Muthaqqal (6 counts) prevails because Lazim is the strongest cause of Madd, cancelling the weaker Badal", B: "Madd Badal (2 counts) prevails because the Hamzah precedes the Alif", C: "The reciter may choose between 2 and 6 counts", D: "Both rules combine to form an 8-count lengthening" }, correct: "A" },
+        { id: 42, level: 4, points: 8, question: "When stopping on a word ending in a Hamzah preceded by a Madd letter (such as السَّمَاءِ), what lengths are valid in Hafs ’an Asim via Shatibiyyah?", arabic: "السَّمَاءِ", options: { A: "4, 5, or 6 counts (combining Wujub Muttasil and Arid Lissukun, with 6 counts added due to the stopped-on Hamzah)", B: "2, 4, or 6 counts", C: "Strictly 2 counts only", D: "4 counts only, as stopping cancels the Hamzah" }, correct: "A" },
+        { id: 43, level: 4, points: 8, question: "Which structural difference between Noon Sakinah and Tanween is fundamental in Tajweed analysis?", arabic: null, options: { A: "Noon Sakinah is fixed in writing and pronunciation in both connection and pause, occurring in nouns, verbs, and particles; Tanween is pronounced only in connection at the end of nouns", B: "Tanween occurs in verbs and particles while Noon Sakinah occurs only in nouns", C: "Tanween is retained when stopping while Noon Sakinah is dropped", D: "Noon Sakinah only occurs between two words whereas Tanween occurs mid-word" }, correct: "A" },
+        { id: 44, level: 4, points: 8, question: "In the phrase (مِن مَّاءٍ مَّهِينٍ), why is the Idgham of Noon Sakinah into Meem classified as Idgham Kamil (Complete) despite having Ghunnah?", arabic: "مِن مَّاءٍ", options: { A: "Because the Noon’s articulation point and traits merge completely into the Meem, and the audible Ghunnah belongs to the Meem Mushaddadah itself", B: "Because there is no Ghunnah present in this phrase", C: "Because Meem is a throat letter", D: "Because it occurs inside a single word" }, correct: "A" },
+        { id: 45, level: 4, points: 8, question: "Under classical definitions, why is the merging of a quiescent Lam into a Ra (e.g., قُل رَّبِّ) classified as Idgham Mutaqaribayn rather than Mutajanisayn?", arabic: "قُل رَّبِّ", options: { A: "Because according to the majority school (Ibn al-Jazari), Lam and Ra have adjacent yet distinct articulation points on the tongue tip, differing in both Makhraj and Sifat", B: "Because Lam and Ra share the exact same Makhraj", C: "Because Lam is a throat letter and Ra is a labial letter", D: "Because both letters carry a Shaddah" }, correct: "A" },
+        { id: 46, level: 4, points: 8, question: "If a reciter establishes a pattern of 4 counts (Tawassut) for Madd Arid Lissukun during a recitation session and then stops on a Madd Leen word (e.g., قُرَيْشٍ), which lengths are permissible for that Madd Leen?", arabic: "قُرَيْشٍ", options: { A: "2 or 4 counts (Madd Leen cannot exceed the length chosen for Madd Arid Lissukun in the same session)", B: "4 or 6 counts only", C: "Strictly 6 counts", D: "Madd Leen cannot be lengthened when stopping" }, correct: "A" },
+        { id: 47, level: 4, points: 8, question: "In (الم * اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ) at the start of Surah Aal-Imran, what happens to the Meem of (الم) when continuing directly into (اللَّهُ) without stopping?", arabic: "الم * اللَّهُ", options: { A: "The quiescent Meem is given a Fathah to avoid two consecutive Sukoons, and its Madd may be either 6 counts (considering its original Sukoon) or 2 counts (considering its accidental Fathah)", B: "It remains quiescent and merges into the Lam of Allah", C: "It is given a Kasrah and lengthened for 4 counts", D: "The entire word الم is dropped in connection" }, correct: "A" },
+        { id: 48, level: 4, points: 8, question: "Compare the practical phonetic execution of Ikhfa Shafawi (تَرْمِيهِم بِحِجَارَةٍ) and Iqlab (أَنبِئْهُم):", arabic: "تَرْمِيهِم بِحِجَارَةٍ / أَنبِئْهُم", options: { A: "Both result in a concealed Meem with Ghunnah before Ba; Ikhfa Shafawi acts on an original Meem Sakinah, whereas Iqlab first converts Noon Sakinah/Tanween into a Meem", B: "Ikhfa Shafawi requires pressing the lips tightly while Iqlab leaves a wide gap", C: "Iqlab has no Ghunnah whereas Ikhfa Shafawi has Ghunnah", D: "Ikhfa Shafawi occurs inside one word while Iqlab only occurs across two words" }, correct: "A" },
+        { id: 49, level: 4, points: 8, question: "Analyze the five letters of (حم عسق) at the opening of Surah Ash-Shura in terms of their Madd classifications:", arabic: "حم عسق", options: { A: "Ha = Madd Tabi’i Harfi (2); Meem = Lazim Harfi Mukhaffaf (6); Ayn = Lazim Harfi/Leen (4 or 6); Seen = Lazim Harfi Muthaqqal/Mukhaffaf with Ikhfa before Qaf (6); Qaf = Lazim Harfi Mukhaffaf (6)", B: "All five letters are lengthened equally for 6 counts", C: "Ha and Ayn take 2 counts, while Meem, Seen, and Qaf take 4 counts", D: "Seen and Qaf merge into one another with Idgham Kamil" }, correct: "A" },
+        { id: 50, level: 4, points: 8, question: "Why is the Lam of the definite article (ال) in nouns like (الَّذِي) or (اللَّهُ) considered inseparable (Lazimah) rather than detachable (Za’idah) like in (الْقَمَرُ)?", arabic: "الَّذِي / اللَّهُ", options: { A: "Because removing (ال) from these words leaves no valid standalone word, whereas removing it from (الْقَمَرُ) leaves a complete noun (قَمَرُ); yet both undergo Idgham Shamsi due to the following Lam", B: "Because (الَّذِي) is a verb rather than a noun", C: "Because the Lam in (الَّذِي) is a Qamariyyah letter", D: "Because detachable Lam Al never undergoes Idgham" }, correct: "A" }
+      ];
+
+      /* =======================================================================
+         2. APPLICATION STATE & STORAGE ENGINE
+      ======================================================================= */
+      const DEFAULT_SETTINGS = {
+        passingOverallPct: 75,
+        masteryOverallPct: 85,
+        masteryAdvancedPct: 85,
+        masteryMasteryPct: 80,
+        abandonMinutes: 45,
+        revealAnswers: false,
+        adminEmail: "admin@elkashef-tajweed.com",
+        adminPass: "Elkashef@2026"
+      };
+
+      const state = {
+        settings: { ...DEFAULT_SETTINGS },
+        attempts: [],
+        activeAttempt: null,
+        currentIdx: 0,
+        isAdminLoggedIn: false
+      };
+
+      function loadStorage() {
+        try {
+          const s = localStorage.getItem("tma_v2_settings");
+          if (s) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(s) };
+
+          const a = localStorage.getItem("tma_v2_attempts");
+          if (a) state.attempts = JSON.parse(a);
+        } catch (err) {
+          console.error("Storage load warning:", err);
+        }
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem("tma_v2_settings", JSON.stringify(state.settings));
+          localStorage.setItem("tma_v2_attempts", JSON.stringify(state.attempts));
+        } catch (err) {
+          console.error("Storage save warning:", err);
+        }
+      }
+
+      function upsertAttempt(attempt) {
+        const idx = state.attempts.findIndex((item) => item.id === attempt.id);
+        if (idx >= 0) {
+          state.attempts[idx] = attempt;
+        } else {
+          state.attempts.unshift(attempt);
+        }
+        saveStorage();
+      }
+
+      /* =======================================================================
+         3. UI HELPERS (TOASTS, CONFIRMATION MODAL, VIEW ROUTER)
+      ======================================================================= */
+      function showToast(message, type = "info") {
+        const area = document.getElementById("toast-area");
+        const el = document.createElement("div");
+        el.className = `toast-item ${type}`;
+        el.textContent = message;
+        area.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 260);
+        }, 3600);
+      }
+
+      function showConfirm(title, message, onConfirm) {
+        const modal = document.getElementById("confirm-modal");
+        document.getElementById("confirm-title").textContent = title;
+        document.getElementById("confirm-message").textContent = message;
+        modal.classList.remove("hidden");
+
+        const close = () => modal.classList.add("hidden");
+        document.getElementById("confirm-cancel-btn").onclick = close;
+        document.getElementById("confirm-ok-btn").onclick = () => {
+          close();
+          onConfirm();
+        };
+      }
+
+      function switchView(viewId) {
+        const views = [
+          "view-landing",
+          "view-register",
+          "view-exam",
+          "view-results",
+          "view-admin-login",
+          "view-admin-dashboard"
+        ];
+        views.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden");
+        });
+
+        const target = document.getElementById(viewId);
+        if (target) target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        if (viewId === "view-landing") {
+          checkResumableSession();
+        } else if (viewId === "view-admin-dashboard") {
+          if (!state.isAdminLoggedIn) {
+            switchView("view-admin-login");
+            return;
+          }
+          renderAdminDashboard();
+        }
+      }
+
+      /* =======================================================================
+         4. REGISTRATION & SESSION MANAGEMENT
+      ======================================================================= */
+      function createShuffledOptionsMap() {
+        const map = {};
+        const letters = ["A", "B", "C", "D"];
+        for (let q = 1; q <= 50; q++) {
+          const copy = [...letters];
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          map[q] = copy;
+        }
+        return map;
+      }
+
+      function checkResumableSession() {
+        const savedId = localStorage.getItem("tma_v2_active_id");
+        const banner = document.getElementById("resume-banner");
+        if (!savedId) {
+          banner.classList.add("hidden");
+          return;
+        }
+        const found = state.attempts.find((a) => a.id === savedId);
+        if (found && ["Registered", "Started", "In Progress"].includes(found.status)) {
+          const count = Object.keys(found.answers || {}).length;
+          document.getElementById("resume-details").textContent =
+            `Candidate: ${found.fullName} • Attempt ID: ${found.attemptCode} • Answered: ${count}/50`;
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+
+      function handleRegistrationSubmit(e) {
+        e.preventDefault();
+        const fullName = document.getElementById("reg-name").value.trim();
+        const email = document.getElementById("reg-email").value.trim().toLowerCase();
+        const country = document.getElementById("reg-country").value.trim();
+
+        if (fullName.length < 3) {
+          showToast("Please enter your full name.", "error");
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showToast("Please enter a valid email address.", "error");
+          return;
+        }
+
+        // Check for existing active attempt for the same email to prevent duplicates
+        const existing = state.attempts.find(
+          (a) => a.email === email && ["Registered", "Started", "In Progress"].includes(a.status)
+        );
+
+        if (existing) {
+          state.activeAttempt = existing;
+          localStorage.setItem("tma_v2_active_id", existing.id);
+          showToast(`Resuming active session (${existing.attemptCode}).`, "info");
+          launchExamInterface();
+          return;
+        }
+
+        const now = new Date().toISOString();
+        const attemptCode = `TMA-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+        const newAttempt = {
+          id: "att_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          attemptCode,
+          fullName,
+          email,
+          country: country || "Not Specified",
+          status: "Registered",
+          registeredAt: now,
+          startedAt: null,
+          lastActivityAt: now,
+          completedAt: null,
+          currentQuestion: 1,
+          answers: {},
+          optionOrder: createShuffledOptionsMap(),
+          scores: null
+        };
+
+        state.activeAttempt = newAttempt;
+        localStorage.setItem("tma_v2_active_id", newAttempt.id);
+        upsertAttempt(newAttempt);
+        showToast(`Registration successful! Attempt ID: ${attemptCode}`, "success");
+        launchExamInterface();
+      }
+
+      /* =======================================================================
+         5. EXAMINATION ENGINE
+      ======================================================================= */
+      function launchExamInterface() {
+        if (!state.activeAttempt) return;
+        state.currentIdx = Math.max(0, (state.activeAttempt.currentQuestion || 1) - 1);
+        document.getElementById("exam-attempt-id").textContent = state.activeAttempt.attemptCode;
+        renderQuestion();
+        switchView("view-exam");
+      }
+
+      function renderNavigator() {
+        const grid = document.getElementById("exam-navigator-grid");
+        grid.innerHTML = "";
+        for (let i = 0; i < 50; i++) {
+          const qNum = i + 1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = qNum;
+          btn.className = "nav-pill";
+          if (state.activeAttempt.answers && state.activeAttempt.answers[qNum]) {
+            btn.classList.add("answered");
+          }
+          if (i === state.currentIdx) {
+            btn.classList.add("current");
+          }
+          btn.onclick = () => {
+            state.currentIdx = i;
+            state.activeAttempt.currentQuestion = qNum;
+            renderQuestion();
+          };
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS_BANK[state.currentIdx];
+        const qNum = q.id;
+
+        document.getElementById("exam-q-num").textContent = qNum;
+        document.getElementById("exam-question-text").textContent = q.question;
+
+        const arabicBox = document.getElementById("exam-arabic-box");
+        if (q.arabic) {
+          document.getElementById("exam-arabic-text").textContent = q.arabic;
+          arabicBox.classList.remove("hidden");
+        } else {
+          arabicBox.classList.add("hidden");
+        }
+
+        const answeredCount = Object.keys(state.activeAttempt.answers || {}).length;
+        const pct = Math.round((qNum / 50) * 100);
+        document.getElementById("exam-answered-count").textContent = answeredCount;
+        document.getElementById("exam-progress-pct").textContent = `${pct}%`;
+        document.getElementById("exam-progress-fill").style.width = `${pct}%`;
+
+        // Render randomized options
+        const optionsList = document.getElementById("exam-options-list");
+        optionsList.innerHTML = "";
+        const labels = ["A", "B", "C", "D"];
+        const order = state.activeAttempt.optionOrder[qNum] || ["A", "B", "C", "D"];
+        const chosenOrig = state.activeAttempt.answers[qNum];
+
+        order.forEach((origKey, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (chosenOrig === origKey ? " selected" : "");
+          btn.innerHTML = `
+            <span class="option-badge">${labels[idx]}</span>
+            <span style="font-size: 15px; padding-top: 4px; color: var(--text-main);">${q.options[origKey]}</span>
+          `;
+          btn.onclick = () => selectOption(qNum, origKey);
+          optionsList.appendChild(btn);
+        });
+
+        document.getElementById("btn-prev-q").disabled = state.currentIdx === 0;
+        const nextBtn = document.getElementById("btn-next-q");
+        if (state.currentIdx === 49) {
+          nextBtn.classList.add("hidden");
+        } else {
+          nextBtn.classList.remove("hidden");
+        }
+
+        renderNavigator();
+      }
+
+      function selectOption(questionId, origKey) {
+        const now = new Date().toISOString();
+        if (!state.activeAttempt.startedAt) {
+          state.activeAttempt.startedAt = now;
+        }
+        state.activeAttempt.status = Object.keys(state.activeAttempt.answers).length === 0 ? "Started" : "In Progress";
+        state.activeAttempt.answers[questionId] = origKey;
+        state.activeAttempt.currentQuestion = questionId;
+        state.activeAttempt.lastActivityAt = now;
+
+        upsertAttempt(state.activeAttempt);
+        const badge = document.getElementById("exam-save-badge");
+        badge.textContent = "Saved ✓";
+        renderQuestion();
+      }
+
+      /* =======================================================================
+         6. WEIGHTED SCORING & MASTERY CLASSIFICATION (276 POINTS MAX)
+      ======================================================================= */
+      function computeScores(answers) {
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let unansweredCount = 0;
+
+        let scoreBeginner = 0;      // 12 * 2 = 24
+        let scoreIntermediate = 0;  // 13 * 4 = 52
+        let scoreAdvanced = 0;      // 15 * 8 = 120
+        let scoreMastery = 0;       // 10 * 8 = 80
+
+        for (const q of QUESTIONS_BANK) {
+          const ans = answers[q.id];
+          if (!ans) {
+            unansweredCount++;
+          } else if (ans === q.correct) {
+            correctCount++;
+            if (q.level === 1) scoreBeginner += q.points;
+            else if (q.level === 2) scoreIntermediate += q.points;
+            else if (q.level === 3) scoreAdvanced += q.points;
+            else if (q.level === 4) scoreMastery += q.points;
+          } else {
+            incorrectCount++;
+          }
+        }
+
+        const totalScore = scoreBeginner + scoreIntermediate + scoreAdvanced + scoreMastery;
+        const percentage = Number(((totalScore / 276) * 100).toFixed(2));
+
+        const beginnerPct = Number(((scoreBeginner / 24) * 100).toFixed(1));
+        const intermediatePct = Number(((scoreIntermediate / 52) * 100).toFixed(1));
+        const advancedPct = Number(((scoreAdvanced / 120) * 100).toFixed(1));
+        const masteryPct = Number(((scoreMastery / 80) * 100).toFixed(1));
+
+        // Strict Mastery Gates
+        const qualifiesMastery =
+          percentage >= state.settings.masteryOverallPct &&
+          advancedPct >= state.settings.masteryAdvancedPct &&
+          masteryPct >= state.settings.masteryMasteryPct;
+
+        let classification = "Beginner";
+        let masteryCapped = false;
+
+        if (qualifiesMastery) {
+          classification = "Mastery";
+        } else if (percentage >= 50) {
+          classification = "Advanced";
+          if (percentage >= state.settings.masteryOverallPct) {
+            masteryCapped = true;
+          }
+        } else if (percentage >= 25) {
+          classification = "Intermediate";
+        } else {
+          classification = "Beginner";
+        }
+
+        const passed = percentage >= state.settings.passingOverallPct;
+
+        return {
+          correctCount,
+          incorrectCount,
+          unansweredCount,
+          scoreBeginner,
+          scoreIntermediate,
+          scoreAdvanced,
+          scoreMastery,
+          totalScore,
+          percentage,
+          beginnerPct,
+          intermediatePct,
+          advancedPct,
+          masteryPct,
+          classification,
+          masteryCapped,
+          passed
+        };
+      }
+
+      function finalizeSubmission() {
+        if (!state.activeAttempt) return;
+        if (["Passed", "Failed", "Completed"].includes(state.activeAttempt.status)) {
+          renderResults(state.activeAttempt);
+          return;
+        }
+
+        const scores = computeScores(state.activeAttempt.answers || {});
+        const now = new Date().toISOString();
+
+        state.activeAttempt.scores = scores;
+        state.activeAttempt.status = scores.passed ? "Passed" : "Failed";
+        state.activeAttempt.completedAt = now;
+        state.activeAttempt.lastActivityAt = now;
+
+        localStorage.removeItem("tma_v2_active_id");
+        upsertAttempt(state.activeAttempt);
+        showToast("Examination submitted and scored!", "success");
+        renderResults(state.activeAttempt);
+      }
+
+      function renderResults(attempt) {
+        const s = attempt.scores;
+        const dateFormatted = new Date(attempt.completedAt || Date.now()).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+
+        document.getElementById("res-candidate-name").textContent = attempt.fullName;
+        document.getElementById("res-attempt-code").textContent = attempt.attemptCode;
+        document.getElementById("res-date").textContent = dateFormatted;
+
+        document.getElementById("res-total-score").textContent = s.totalScore;
+        document.getElementById("res-percentage").textContent = s.percentage;
+        document.getElementById("res-classification").textContent = s.classification;
+
+        const badge = document.getElementById("res-status-badge");
+        if (s.passed) {
+          badge.textContent = "PASSED • CERTIFIED";
+          badge.className = "badge badge-passed";
+        } else {
+          badge.textContent = "DID NOT PASS";
+          badge.className = "badge badge-failed";
+        }
+
+        document.getElementById("res-correct").textContent = `${s.correctCount} / 50`;
+        document.getElementById("res-incorrect").textContent = s.incorrectCount;
+        document.getElementById("res-unanswered").textContent = s.unansweredCount;
+
+        document.getElementById("res-b-score").textContent = s.scoreBeginner;
+        document.getElementById("res-b-pct").textContent = s.beginnerPct;
+        document.getElementById("res-b-bar").style.width = `${s.beginnerPct}%`;
+
+        document.getElementById("res-i-score").textContent = s.scoreIntermediate;
+        document.getElementById("res-i-pct").textContent = s.intermediatePct;
+        document.getElementById("res-i-bar").style.width = `${s.intermediatePct}%`;
+
+        document.getElementById("res-a-score").textContent = s.scoreAdvanced;
+        document.getElementById("res-a-pct").textContent = s.advancedPct;
+        document.getElementById("res-a-bar").style.width = `${s.advancedPct}%`;
+
+        document.getElementById("res-m-score").textContent = s.scoreMastery;
+        document.getElementById("res-m-pct").textContent = s.masteryPct;
+        document.getElementById("res-m-bar").style.width = `${s.masteryPct}%`;
+
+        const mNote = document.getElementById("res-mastery-note");
+        if (s.masteryCapped) mNote.classList.remove("hidden");
+        else mNote.classList.add("hidden");
+
+        // Certificate visibility
+        const certSec = document.getElementById("certificate-section");
+        if (s.passed) {
+          document.getElementById("cert-name").textContent = attempt.fullName;
+          document.getElementById("cert-level").textContent = s.classification;
+          document.getElementById("cert-score").textContent = `${s.totalScore} / 276`;
+          document.getElementById("cert-pct").textContent = `${s.percentage}%`;
+          document.getElementById("cert-date").textContent = dateFormatted;
+          document.getElementById("cert-id").textContent = attempt.attemptCode;
+          certSec.classList.remove("hidden");
+        } else {
+          certSec.classList.add("hidden");
+        }
+
+        // Optional Detailed Feedback (Only if toggled on in Admin Settings)
+        const revBox = document.getElementById("detailed-review-box");
+        if (state.settings.revealAnswers) {
+          const list = document.getElementById("detailed-review-list");
+          list.innerHTML = QUESTIONS_BANK.map((q) => {
+            const chosen = attempt.answers[q.id];
+            const ok = chosen === q.correct;
+            return `
+              <div style="padding: 12px 14px; border-radius: 12px; border: 1px solid ${ok ? "#A7F3D0" : "#FECACA"}; background: ${ok ? "#ECFDF5" : "#FEF2F2"}; margin-bottom: 10px; font-size: 13px;">
+                <div style="font-weight: 700; color: var(--text-main);">Q${q.id}. ${q.question}</div>
+                <div style="margin-top: 4px;">Your Answer: <strong>${chosen ? q.options[chosen] : "Unanswered"}</strong></div>
+                ${!ok ? `<div style="color: #065F46; margin-top: 2px;">Correct Answer: <strong>${q.options[q.correct]}</strong></div>` : ""}
+              </div>
+            `;
+          }).join("");
+          revBox.classList.remove("hidden");
+        } else {
+          revBox.classList.add("hidden");
+        }
+
+        switchView("view-results");
+      }
+
+      /* =======================================================================
+         7. HIGH-RESOLUTION CANVAS CERTIFICATE DOWNLOADER (ZERO EXTERNAL LIBS)
+      ======================================================================= */
+      function downloadHighResCertificate() {
+        const attempt = state.activeAttempt;
+        if (!attempt || !attempt.scores || !attempt.scores.passed) return;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 1600;
+        canvas.height = 1130;
+        const ctx = canvas.getContext("2d");
+
+        // Ivory Background
+        ctx.fillStyle = "#FAF9F6";
+        ctx.fillRect(0, 0, 1600, 1130);
+
+        // Outer Emerald Border
+        ctx.strokeStyle = "#064E3B";
+        ctx.lineWidth = 24;
+        ctx.strokeRect(42, 42, 1516, 1046);
+
+        // Inner Gold Border
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(72, 72, 1456, 986);
+
+        ctx.textAlign = "center";
+
+        // Brand Header
+        ctx.fillStyle = "#B48A1E";
+        ctx.font = "bold 24px Georgia, serif";
+        ctx.fillText("DR MOHSEN ELKASHEF", 800, 175);
+
+        // Main Title
+        ctx.fillStyle = "#064E3B";
+        ctx.font = "bold 56px Georgia, serif";
+        ctx.fillText("Tajweed Mastery Assessment", 800, 250);
+
+        // Subtitle
+        ctx.fillStyle = "#6B7280";
+        ctx.font = "22px Arial, sans-serif";
+        ctx.fillText("PROFESSIONAL QURAN & TAJWEED TEACHER EVALUATION", 800, 298);
+
+        // Gold Divider
+        ctx.fillStyle = "#D4AF37";
+        ctx.fillRect(680, 335, 240, 4);
+
+        // Awarded To
+        ctx.fillStyle = "#4B5563";
+        ctx.font = "italic 28px Georgia, serif";
+        ctx.fillText("This certificate is awarded to:", 800, 415);
+
+        // Candidate Full Name
+        ctx.fillStyle = "#064E3B";
+        ctx.font = "bold 62px Georgia, serif";
+        ctx.fillText(attempt.fullName, 800, 505);
+
+        // Achievement Line
+        ctx.fillStyle = "#4B5563";
+        ctx.font = "26px Georgia, serif";
+        ctx.fillText("For achieving:", 800, 575);
+
+        ctx.fillStyle = "#B48A1E";
+        ctx.font = "bold 44px Georgia, serif";
+        ctx.fillText(attempt.scores.classification.toUpperCase(), 800, 640);
+
+        // Score & Date Box
+        const dateStr = new Date(attempt.completedAt).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(300, 690, 1000, 74);
+        ctx.strokeStyle = "#D4AF37";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(300, 690, 1000, 74);
+
+        ctx.fillStyle = "#1F2937";
+        ctx.font = "bold 24px Arial, sans-serif";
+        ctx.fillText(
+          `Final Score: ${attempt.scores.totalScore} / 276   |   Percentage: ${attempt.scores.percentage}%   |   Date: ${dateStr}`,
+          800,
+          736
+        );
+
+        // Signature Left
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#064E3B";
+        ctx.font = "italic bold 34px Georgia, serif";
+        ctx.fillText("Dr Mohsen Elkashef", 180, 915);
+        ctx.fillRect(180, 930, 340, 2);
+        ctx.fillStyle = "#6B7280";
+        ctx.font = "20px Arial, sans-serif";
+        ctx.fillText("Presented by: Dr Mohsen Elkashef", 180, 965);
+
+        // Attempt ID Right
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#6B7280";
+        ctx.font = "20px Arial, sans-serif";
+        ctx.fillText("Attempt Verification ID", 1420, 920);
+        ctx.fillStyle = "#064E3B";
+        ctx.font = "bold 24px monospace";
+        ctx.fillText(attempt.attemptCode, 1420, 955);
+
+        // Trigger Download
+        const link = document.createElement("a");
+        link.download = `Dr-Mohsen-Elkashef-Certificate-${attempt.attemptCode}.png`;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast("Certificate downloaded successfully!", "success");
+      }
+
+      /* =======================================================================
+         8. PRIVATE ADMINISTRATOR DASHBOARD & SVG CHARTS
+      ======================================================================= */
+      function getEffectiveStatus(attempt) {
+        if (["Passed", "Failed", "Completed"].includes(attempt.status)) {
+          return attempt.status;
+        }
+        const lastTs = new Date(attempt.lastActivityAt || attempt.registeredAt).getTime();
+        const inactiveMins = (Date.now() - lastTs) / (1000 * 60);
+        if (["Started", "In Progress"].includes(attempt.status) && inactiveMins > state.settings.abandonMinutes) {
+          return "Abandoned";
+        }
+        return attempt.status;
+      }
+
+      function renderAdminDashboard() {
+        const enriched = state.attempts.map((a) => ({
+          ...a,
+          effectiveStatus: getEffectiveStatus(a)
+        }));
+
+        const uniqueCandidates = new Set(enriched.map((a) => a.email)).size;
+        const totalAttempts = enriched.length;
+        const startedCount = enriched.filter((a) => ["Started", "In Progress"].includes(a.effectiveStatus)).length;
+        const passedCount = enriched.filter((a) => a.effectiveStatus === "Passed").length;
+        const failedCount = enriched.filter((a) => a.effectiveStatus === "Failed").length;
+        const completedCount = passedCount + failedCount;
+        const incompleteCount = enriched.filter((a) => a.effectiveStatus === "Registered").length;
+        const abandonedCount = enriched.filter((a) => a.effectiveStatus === "Abandoned").length;
+        const passRate = completedCount > 0 ? Math.round((passedCount / completedCount) * 100) : 0;
+
+        document.getElementById("kpi-candidates").textContent = uniqueCandidates;
+        document.getElementById("kpi-attempts").textContent = totalAttempts;
+        document.getElementById("kpi-started").textContent = startedCount;
+        document.getElementById("kpi-completed").textContent = completedCount;
+        document.getElementById("kpi-incomplete").textContent = incompleteCount;
+        document.getElementById("kpi-abandoned").textContent = abandonedCount;
+        document.getElementById("kpi-passed").textContent = passedCount;
+        document.getElementById("kpi-failed").textContent = failedCount;
+        document.getElementById("kpi-passrate").textContent = `${passRate}%`;
+
+        renderPureSvgCharts(enriched, {
+          Passed: passedCount,
+          Failed: failedCount,
+          "In Progress": startedCount,
+          Abandoned: abandonedCount,
+          Registered: incompleteCount
+        });
+
+        renderAdminTable();
+      }
+
+      function renderPureSvgCharts(enriched, statusCounts) {
+        // Chart 1: Status Horizontal Bar Chart
+        const maxVal = Math.max(1, ...Object.values(statusCounts));
+        const colors = {
+          Passed: "#064E3B",
+          Failed: "#DC2626",
+          "In Progress": "#1D4ED8",
+          Abandoned: "#D97706",
+          Registered: "#6B7280"
+        };
+
+        const statusHtml = Object.entries(statusCounts)
+          .map(([label, val]) => {
+            const pct = Math.round((val / maxVal) * 100);
+            return `
+              <div style="margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">
+                  <span>${label}</span>
+                  <span>${val}</span>
+                </div>
+                <div style="width: 100%; height: 12px; background: #F3F4F6; border-radius: 999px; overflow: hidden;">
+                  <div style="width: ${pct}%; height: 100%; background: ${colors[label]}; border-radius: 999px; transition: width 0.3s;"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+        document.getElementById("svg-status-chart").innerHTML = statusHtml;
+
+        // Chart 2: Achievement Levels Distribution
+        const levels = { Beginner: 0, Intermediate: 0, Advanced: 0, Mastery: 0 };
+        enriched.forEach((a) => {
+          if (a.scores && levels[a.scores.classification] !== undefined) {
+            levels[a.scores.classification]++;
+          }
+        });
+        const maxLvl = Math.max(1, ...Object.values(levels));
+        const lvlColors = {
+          Beginner: "#6B7280",
+          Intermediate: "#047857",
+          Advanced: "#064E3B",
+          Mastery: "#D4AF37"
+        };
+
+        const lvlHtml = Object.entries(levels)
+          .map(([label, val]) => {
+            const pct = Math.round((val / maxLvl) * 100);
+            return `
+              <div style="margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">
+                  <span>${label}</span>
+                  <span>${val} candidate(s)</span>
+                </div>
+                <div style="width: 100%; height: 14px; background: #F3F4F6; border-radius: 999px; overflow: hidden;">
+                  <div style="width: ${pct}%; height: 100%; background: ${lvlColors[label]}; border-radius: 999px; transition: width 0.3s;"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+        document.getElementById("svg-levels-chart").innerHTML = lvlHtml;
+      }
+
+      function renderAdminTable() {
+        const query = document.getElementById("admin-search").value.trim().toLowerCase();
+        const filter = document.getElementById("admin-filter").value;
+        const tbody = document.getElementById("admin-table-body");
+
+        const filtered = state.attempts
+          .map((a) => ({ ...a, effectiveStatus: getEffectiveStatus(a) }))
+          .filter((a) => {
+            const matchText =
+              !query ||
+              a.fullName.toLowerCase().includes(query) ||
+              a.email.toLowerCase().includes(query) ||
+              a.attemptCode.toLowerCase().includes(query);
+
+            let matchStatus = true;
+            if (filter === "Completed") {
+              matchStatus = ["Passed", "Failed"].includes(a.effectiveStatus);
+            } else if (filter !== "ALL") {
+              matchStatus = a.effectiveStatus === filter;
+            }
+            return matchText && matchStatus;
+          });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 32px; color: var(--text-muted);">No candidate records found matching your criteria.</td></tr>`;
+          return;
+        }
+
+        const badgeClassMap = {
+          Passed: "badge-passed",
+          Failed: "badge-failed",
+          Started: "badge-progress",
+          "In Progress": "badge-progress",
+          Abandoned: "badge-abandoned",
+          Registered: "badge-registered"
+        };
+
+        tbody.innerHTML = filtered
+          .map((a) => {
+            const ansCount = Object.keys(a.answers || {}).length;
+            const dateStr = new Date(a.completedAt || a.lastActivityAt || a.registeredAt).toLocaleDateString();
+            const scoreText = a.scores ? `${a.scores.totalScore} / 276` : "—";
+            const pctText = a.scores ? `${a.scores.percentage}%` : "—";
+            const lvlText = a.scores ? a.scores.classification : "—";
+
+            return `
+              <tr>
+                <td>
+                  <div style="font-weight: 700; color: var(--text-main);">${a.fullName}</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">${a.email} • ${a.country}</div>
+                </td>
+                <td style="font-family: monospace; font-size: 12px; color: var(--emerald-deep);">${a.attemptCode}</td>
+                <td style="font-size: 12px; color: var(--text-muted);">${dateStr}</td>
+                <td style="font-size: 12.5px; font-weight: 600;">${ansCount} / 50</td>
+                <td><span class="badge ${badgeClassMap[a.effectiveStatus] || "badge-registered"}">${a.effectiveStatus}</span></td>
+                <td style="font-weight: 700;">${scoreText}</td>
+                <td style="font-weight: 600;">${pctText}</td>
+                <td style="font-weight: 700; color: var(--emerald-deep);">${lvlText}</td>
+                <td style="text-align: right;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-inspect-id="${a.id}">View</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        // Bind detail buttons
+        tbody.querySelectorAll("[data-inspect-id]").forEach((btn) => {
+          btn.onclick = () => openCandidateDetail(btn.getAttribute("data-inspect-id"));
+        });
+      }
+
+      function openCandidateDetail(attemptId) {
+        const a = state.attempts.find((item) => item.id === attemptId);
+        if (!a) return;
+
+        document.getElementById("detail-name").textContent = a.fullName;
+        document.getElementById("detail-sub").textContent = `${a.email} | Country: ${a.country} | Attempt ID: ${a.attemptCode}`;
+
+        const s = a.scores;
+        document.getElementById("detail-content").innerHTML = `
+          <div style="background: var(--ivory-bg); border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; font-size: 13px; margin-bottom: 16px;">
+            <div style="margin-bottom: 6px;"><strong>Status:</strong> ${getEffectiveStatus(a)}</div>
+            <div style="margin-bottom: 6px;"><strong>Registered:</strong> ${new Date(a.registeredAt).toLocaleString()}</div>
+            <div style="margin-bottom: 6px;"><strong>Last Activity:</strong> ${new Date(a.lastActivityAt).toLocaleString()}</div>
+            <div><strong>Questions Answered:</strong> ${Object.keys(a.answers || {}).length} / 50</div>
+          </div>
+          ${
+            s
+              ? `
+            <h4 style="font-size: 15px; color: var(--emerald-deep); margin-bottom: 10px;">Tier Score Breakdown</h4>
+            <div class="grid-2" style="gap: 10px; font-size: 13px; margin-bottom: 14px;">
+              <div style="padding: 10px; border: 1px solid var(--border-light); border-radius: 10px;">Beginner: <strong>${s.scoreBeginner}/24 (${s.beginnerPct}%)</strong></div>
+              <div style="padding: 10px; border: 1px solid var(--border-light); border-radius: 10px;">Intermediate: <strong>${s.scoreIntermediate}/52 (${s.intermediatePct}%)</strong></div>
+              <div style="padding: 10px; border: 1px solid var(--border-light); border-radius: 10px;">Advanced: <strong>${s.scoreAdvanced}/120 (${s.advancedPct}%)</strong></div>
+              <div style="padding: 10px; border: 1px solid var(--border-light); border-radius: 10px;">Mastery: <strong>${s.scoreMastery}/80 (${s.masteryPct}%)</strong></div>
+            </div>
+            <div style="padding: 12px; background: var(--emerald-light); color: var(--emerald-deep); border-radius: 10px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between;">
+              <span>Total: ${s.totalScore} / 276 (${s.percentage}%)</span>
+              <span>Classification: ${s.classification}</span>
+            </div>
+          `
+              : `<p style="font-size: 13px; color: var(--text-muted); font-style: italic;">Examination has not been submitted yet.</p>`
+          }
+        `;
+
+        document.getElementById("detail-modal").classList.remove("hidden");
+      }
+
+      function exportAdminCSV() {
+        const headers = [
+          "Attempt ID", "Candidate Name", "Email", "Country", "Status",
+          "Registered Date", "Completed Date", "Answered",
+          "Beginner (24)", "Intermediate (52)", "Advanced (120)", "Mastery (80)",
+          "Final Score (276)", "Percentage", "Achievement Level"
+        ];
+
+        const rows = state.attempts.map((a) => {
+          const s = a.scores || {};
+          return [
+            a.attemptCode,
+            `"${a.fullName.replace(/"/g, '""')}"`,
+            a.email,
+            `"${(a.country || "").replace(/"/g, '""')}"`,
+            getEffectiveStatus(a),
+            a.registeredAt || "",
+            a.completedAt || "",
+            Object.keys(a.answers || {}).length,
+            s.scoreBeginner ?? "",
+            s.scoreIntermediate ?? "",
+            s.scoreAdvanced ?? "",
+            s.scoreMastery ?? "",
+            s.totalScore ?? "",
+            s.percentage ? `${s.percentage}%` : "",
+            s.classification ?? ""
+          ].join(",");
+        });
+
+        const csvString = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `Dr-Mohsen-Elkashef-Results-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast("CSV report exported successfully!", "success");
+      }
+
+      /* =======================================================================
+         9. EVENT BINDINGS & INITIALIZATION
+      ======================================================================= */
+      function bindEvents() {
+        // Header navigation
+        document.getElementById("header-brand-home").onclick = () => switchView("view-landing");
+        document.getElementById("btn-header-admin").onclick = () => {
+          if (state.isAdminLoggedIn) switchView("view-admin-dashboard");
+          else switchView("view-admin-login");
+        };
+
+        // Landing buttons
+        document.getElementById("btn-start-exam-landing").onclick = () => switchView("view-register");
+        document.getElementById("btn-resume-session").onclick = () => {
+          const savedId = localStorage.getItem("tma_v2_active_id");
+          const found = state.attempts.find((a) => a.id === savedId);
+          if (found) {
+            state.activeAttempt = found;
+            launchExamInterface();
+          }
+        };
+        document.getElementById("btn-discard-session").onclick = () => {
+          localStorage.removeItem("tma_v2_active_id");
+          state.activeAttempt = null;
+          checkResumableSession();
+          showToast("Saved session discarded.", "info");
+        };
+
+        // Registration form
+        document.getElementById("btn-reg-back").onclick = () => switchView("view-landing");
+        document.getElementById("registration-form").onsubmit = handleRegistrationSubmit;
+
+        // Exam controls
+        document.getElementById("btn-prev-q").onclick = () => {
+          if (state.currentIdx > 0) {
+            state.currentIdx--;
+            state.activeAttempt.currentQuestion = state.currentIdx + 1;
+            renderQuestion();
+          }
+        };
+        document.getElementById("btn-next-q").onclick = () => {
+          if (state.currentIdx < 49) {
+            state.currentIdx++;
+            state.activeAttempt.currentQuestion = state.currentIdx + 1;
+            renderQuestion();
+          }
+        };
+        document.getElementById("btn-submit-exam").onclick = () => {
+          const answeredCount = Object.keys(state.activeAttempt.answers || {}).length;
+          const remaining = 50 - answeredCount;
+          const msg =
+            remaining > 0
+              ? `You have answered ${answeredCount} of 50 questions (${remaining} unanswered). Are you sure you want to submit your final examination now?`
+              : `You have answered all 50 questions. Are you sure you want to submit your examination for scoring?`;
+          showConfirm("Submit Examination", msg, finalizeSubmission);
+        };
+
+        // Results & Certificate
+        document.getElementById("btn-download-cert").onclick = downloadHighResCertificate;
+        document.getElementById("btn-print-cert").onclick = () => window.print();
+        document.getElementById("btn-results-home").onclick = () => switchView("view-landing");
+
+        // Admin Login
+        document.getElementById("btn-admin-cancel").onclick = () => switchView("view-landing");
+        document.getElementById("admin-login-form").onsubmit = (e) => {
+          e.preventDefault();
+          const email = document.getElementById("admin-email").value.trim().toLowerCase();
+          const pass = document.getElementById("admin-password").value;
+          if (email === state.settings.adminEmail.toLowerCase() && pass === state.settings.adminPass) {
+            state.isAdminLoggedIn = true;
+            showToast("Welcome, Dr Mohsen Elkashef.", "success");
+            switchView("view-admin-dashboard");
+          } else {
+            showToast("Invalid administrator email or password.", "error");
+          }
+        };
+
+        // Admin Dashboard
+        document.getElementById("btn-admin-logout").onclick = () => {
+          state.isAdminLoggedIn = false;
+          switchView("view-landing");
+          showToast("Logged out from Administrator Dashboard.", "info");
+        };
+        document.getElementById("btn-export-csv").onclick = exportAdminCSV;
+        document.getElementById("admin-search").oninput = renderAdminTable;
+        document.getElementById("admin-filter").onchange = renderAdminTable;
+
+        // Admin Settings Modal
+        document.getElementById("btn-open-settings").onclick = () => {
+          document.getElementById("set-pass-pct").value = state.settings.passingOverallPct;
+          document.getElementById("set-mastery-overall").value = state.settings.masteryOverallPct;
+          document.getElementById("set-mastery-adv").value = state.settings.masteryAdvancedPct;
+          document.getElementById("set-mastery-mas").value = state.settings.masteryMasteryPct;
+          document.getElementById("set-abandon-mins").value = state.settings.abandonMinutes;
+          document.getElementById("set-admin-pass").value = state.settings.adminPass;
+          document.getElementById("set-reveal-answers").checked = state.settings.revealAnswers;
+          document.getElementById("settings-modal").classList.remove("hidden");
+        };
+        document.getElementById("btn-close-settings").onclick = () => document.getElementById("settings-modal").classList.add("hidden");
+        document.getElementById("btn-cancel-settings").onclick = () => document.getElementById("settings-modal").classList.add("hidden");
+        document.getElementById("settings-form").onsubmit = (e) => {
+          e.preventDefault();
+          state.settings.passingOverallPct = Number(document.getElementById("set-pass-pct").value);
+          state.settings.masteryOverallPct = Number(document.getElementById("set-mastery-overall").value);
+          state.settings.masteryAdvancedPct = Number(document.getElementById("set-mastery-adv").value);
+          state.settings.masteryMasteryPct = Number(document.getElementById("set-mastery-mas").value);
+          state.settings.abandonMinutes = Number(document.getElementById("set-abandon-mins").value);
+          state.settings.adminPass = document.getElementById("set-admin-pass").value;
+          state.settings.revealAnswers = document.getElementById("set-reveal-answers").checked;
+          saveStorage();
+          document.getElementById("settings-modal").classList.add("hidden");
+          renderAdminDashboard();
+          showToast("Classification thresholds updated.", "success");
+        };
+
+        // Candidate Detail Modal Close
+        document.getElementById("btn-close-detail").onclick = () => document.getElementById("detail-modal").classList.add("hidden");
+      }
+
+      // Initialize App Immediately
+      loadStorage();
+      bindEvents();
+      checkResumableSession();
+    })();
+  </script>
+</body>
+</html>
